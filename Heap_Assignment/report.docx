@@ -1,0 +1,48 @@
+Assignment 4: Heap Data Structures Implementation, Analysis, and Applications
+Shawn Miller
+University of the Cumberlands
+Algorithms and Data Structures (MSCS-532-B01)
+Instructor: Michael Solomon
+March 20, 2026
+
+ 
+Introduction:
+
+Implementation of Heapsort and priority queue using a binary max-heap. The implementations were done using arrays. The program checks the complexity and compares it with that of Quicksort and other sorting algorithms. Time and space complexity, and practicality in real-life scenarios, were also investigated.
+
+Heapsort Implementation:
+
+Heapsort algorithm | implementation Heapsort implemented using a binary max-heap data structure with an array. Phase 1 : Building heap Phase 2 : Extract max. This implementation includes a method for heapifying a given node and an implementation of the heapsort algorithm. The code handles special cases (such as an array of length 0 or elements that repeat). It also uses an in-place sorting method, making it memory efficient.
+
+Heapsort Analysis:
+
+Heapsort has the time complexity of O(n log n) in all cases. The time to build a heap is O(n). Each time we extract an element from the heap, it takes O(log n) time. This is executed n times, hence the total time complexity is O(n log n). With the recurrence relation for heapify, we have: T(n) = T(n/2) + O(1). Simplifying, we get: T(n) = O(log n). Heapsort is one of the rare algorithms that does not have worst-case scenarios that are dependent on the data in the array. Therefore, this is a very reliable sorting algorithm, comparable to the best stable sorting algorithms.
+
+Empirical Comparison:
+
+The Heapsort and Randomized Quicksort algorithms were implemented and compared using empirical results from various input datasets. The data sets used were of sizes 1,000, 5,000, and 10,000. After implementing both algorithms, it was found that the time required to sort a dataset was much lower with Quicksort than with Heapsort. However, both algorithms have an average time complexity of O(n log n).
+
+
+Size 1,000: Heapsort = 0.00166, Quicksort = 0.00131
+Size 5,000: Heapsort = 0.01091, Quicksort = 0.00731
+Size 10,000: Heapsort = 0.02341, Quicksort = 0.01446
+
+These results align with theoretical expectations. Quicksort benefits from better cache performance and smaller constant factors, while Heapsort provides consistent worst-case guarantees.
+Priority Queue Implementation:
+
+The priority queue was implemented using a binary max heap. Insertion, removal of the highest-priority element, increase in an element's priority, and checking for an empty queue were supported. The maximum-priority element was always at the root of the heap.
+
+Priority Queue Analysis:
+
+Priority queue operations are performed using the properties of the heap data structure. Insert, extract max, and increase-key operations take O(log n) time and require the heap to be re-heapified (shuffled), which is also of the order of n (in terms of the number of assignments). An is_empty operation takes O(1) time. Because of this, heaps are often used in priority queue implementations for scheduling algorithms, job management programs, and real-time programming.
+
+Testing Results:
+
+We tested Heapsort on random, already-sorted, and reverse-sorted arrays of different sizes and types. The results confirmed that priority queue returns elements in the correct priority order.
+
+Conclusion:
+
+Heapsort is a sorting algorithm whose worst-case and average time complexity are O(n log n). Quicksort is generally faster, but there are many situations where Heapsort is preferable. The priority queue implementation demonstrates how heaps can be very useful in applications that require frequent priority-based operations. In summary, if you are concerned with the worst-case performance, Heapsort is your best bet. If you don’t care too much about occasional dips in performance, you can try your luck with Quicksort. In practice, the priority queue implementation shows just how practical heaps can be in this kind of application. In fact, heaps are probably one of the most frequently used data structures in an algorithmist’s toolbox.
+
+
+
